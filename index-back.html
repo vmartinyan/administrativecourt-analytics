@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Վարչական դատարան - Վերլուծական պորտալ</title>
+  <style>
+    :root {
+      --brand: #509ee3;
+      --brand-dark: #2d7fcb;
+      --bg: #f9fbfc;
+      --sidebar-bg: #ffffff;
+      --border: #eeecec;
+      --text: #4c5773;
+      --text-strong: #2e353b;
+      --muted: #949aab;
+      --hover: #f1f6fb;
+      --active-bg: #e8f2fc;
+      --sidebar-w: 270px;
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
+    body {
+      font-family: Lato, "Segoe UI", -apple-system, Roboto, Helvetica, Arial, sans-serif;
+      font-size: 14px;
+      color: var(--text);
+      background: var(--bg);
+    }
+    .app { display: flex; height: 100vh; }
+    .sidebar {
+      width: var(--sidebar-w);
+      flex: none;
+      background: var(--sidebar-bg);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      transition: margin-left .2s;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 16px 20px;
+      font-weight: 700;
+      font-size: 18px;
+      color: var(--text-strong);
+      cursor: pointer;
+    }
+    .logo {
+      width: 40px;
+      height: 40px;
+      flex: none;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #509ee3, #2d7fcb);
+      box-shadow: 0 2px 6px rgba(45, 127, 203, .45);
+      color: #fff;
+      display: grid;
+      place-items: center;
+    }
+    .logo svg { width: 24px; height: 24px; }
+    .menu { flex: 1; overflow-y: auto; padding: 4px 10px 16px; }
+    .menu ul { list-style: none; margin: 0; padding: 0; }
+    .menu-header {
+      padding: 18px 12px 6px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .menu a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 12px 8px 20px;
+      margin: 1px 0;
+      border-radius: 6px;
+      color: var(--text);
+      text-decoration: none;
+      cursor: pointer;
+      user-select: none;
+    }
+    .menu a:hover { background: var(--hover); color: var(--brand-dark); }
+    .menu .label { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .menu .caret { font-size: 10px; transition: transform .15s; color: var(--muted); }
+    .menu li.open > a > .caret { transform: rotate(90deg); }
+    .submenu { display: none; }
+    li.open > .submenu { display: block; }
+    .submenu a { font-size: 13.5px; padding-left: 30px; }
+    .submenu .submenu a { font-size: 13px; padding-left: 40px; }
+    .main { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+    .topbar {
+      height: 60px;
+      flex: none;
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 0 24px;
+    }
+    .burger { display: none; border: 0; background: none; font-size: 22px; cursor: pointer; color: var(--text); }
+    .content { flex: 1; min-height: 0; overflow-y: auto; padding: 5px; display: flex; flex-direction: column; }
+    #page { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+    h1 { margin: 0; font-size: 20px; color: var(--text-strong); }
+    .empty-page {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      color: var(--muted);
+    }
+    .empty-icon { font-size: 48px; }
+    .home-page { text-align: center; padding: 0 24px; }
+    .home-title { margin: 0; max-width: 640px; font-size: 28px; line-height: 1.4; color: var(--text-strong); }
+    @media (max-width: 800px) {
+      .sidebar { position: fixed; z-index: 10; height: 100%; margin-left: calc(-1 * var(--sidebar-w)); }
+      .sidebar.show { margin-left: 0; box-shadow: 0 0 30px rgba(0, 0, 0, .25); }
+      .burger { display: block; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand" id="brand"><span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M7 21h10M5 7h14"/><path d="M5 7l-3 7a3.5 3.5 0 0 0 6 0L5 7zM19 7l-3 7a3.5 3.5 0 0 0 6 0l-3-7z"/></svg></span> Վարչական դատարան</div>
+      <nav class="menu" id="menu"></nav>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <button class="burger" id="burger" aria-label="Toggle menu">☰</button>
+        <h1 id="title"></h1>
+      </header>
+      <main class="content">
+        <div id="page"></div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    // Menu definition: { header } = section header; items may nest up to 3 levels.
+    const MENU = [
+      { header: "Հաշվետվություններ" },
+      { id: "rep-admin", label: "Վարչական" },
+      { id: "rep-appeal", label: "Վերաքննիչ" },
+      { id: "rep-cassation", label: "Վճռաբեկ" },
+      { header: "Պետական տուրք" },
+      { id: "state-duty-search", label: "Որոնում" },
+      {
+        id: "state-duty-report", label: "Հաշվետվություն", children: [
+          { id: "state-duty-report-administrative", label: "Վարչական" },
+        ]
+      },
+      { header: "Գործիքներ" },
+      { id: "tools-cases", label: "Գործեր" },
+      { id: "tools-participants", label: "Մասնակիցներ" },
+      { id: "tools-users", label: "Օգտվողներ" },
+      { id: "tools-decisions", label: "Որոշումներ" },
+      {
+        id: "tools-administrative", label: "Վարչական", children: [
+          {
+            id: "tools-administrative-judges", label: "Դատավորներ", children: [
+              { id: "tools-administrative-judges-case-distribution", label: "Գործերի բաշխվածություն" },
+              { id: "tools-administrative-judges-case-performance", label: "Գործերի բորդության ցուցանիշներ" },
+            ]
+          },
+          { id: "tools-administrative-decisions", label: "Որոշումներ՝ բանալի բառերով" },
+        ]
+      },
+      {
+        id: "tools-appeal", label: "Վերաքննիչ", children: [
+          { id: "tools-appeal-case-duration", label: "Վարույթների տևողություններ" },
+        ]
+      },
+      { header: "Վերլուծություն" },
+      { id: "analytics-overview", label: "Ընդհանուր վիճակագրություն" },
+    ];
+
+    // Menu item id -> Metabase public dashboard URL (opened in a new tab).
+    const DASHBOARDS = {
+      "rep-admin": "https://bi.e-administrativecourt.am/public/dashboard/31d779fc-1464-4a5c-b512-1ae650c62e11",
+      "rep-appeal": "https://bi.e-administrativecourt.am/public/dashboard/95b3e324-de92-415d-b392-d75cba504f88",
+      "state-duty-search": "https://bi.e-administrativecourt.am/public/dashboard/943e3a2f-904f-4ddc-9fac-c33a89d5f99c",
+      "state-duty-report-administrative": "https://bi.e-administrativecourt.am/public/dashboard/aa940bbb-a45a-401a-a877-5f089f9531a0",
+      "tools-cases": "https://bi.e-administrativecourt.am/public/dashboard/979e115f-eaee-45f5-b3a4-925f934841a2",
+      "tools-participants": "https://bi.e-administrativecourt.am/public/dashboard/d6f1b60b-f15f-4885-b045-d6f7dcc08e2a",
+      "tools-users": "https://bi.e-administrativecourt.am/public/dashboard/db06e506-3a0c-43a2-bb18-b9915a307207",
+      "tools-decisions": "https://bi.e-administrativecourt.am/public/dashboard/d2539ce1-761b-427d-9065-9f74537e9970",
+      "tools-administrative-decisions": "https://bi.e-administrativecourt.am/public/dashboard/a26ef78a-12e2-4046-a4ce-1ab412b26501",
+      "tools-administrative-judges-case-distribution": "https://bi.e-administrativecourt.am/public/dashboard/d07ac03d-5438-4800-9f70-dfa95a585fd6",
+      "tools-administrative-judges-case-performance": "https://bi.e-administrativecourt.am/public/dashboard/9a06c3d5-1a02-4541-a5dc-4e0e0e104d59",
+      "tools-appeal-case-duration": "https://bi.e-administrativecourt.am/public/dashboard/2df75293-6616-4544-9fcd-596bb927a473",
+      "analytics-overview": "https://bi.e-administrativecourt.am/public/dashboard/2f5b49cb-1fd4-46db-b5d6-99f221ca3dd6",
+    };
+
+    function buildMenu(menuEl, items, onSelect) {
+      function build(list, depth) {
+        const ul = document.createElement("ul");
+        list.forEach(item => {
+          const li = document.createElement("li");
+          if (item.header) {
+            li.className = "menu-header";
+            li.textContent = item.header;
+            ul.appendChild(li);
+            return;
+          }
+          const a = document.createElement("a");
+          const label = document.createElement("span");
+          label.className = "label";
+          label.textContent = item.label;
+          a.appendChild(label);
+          if (item.children) {
+            const caret = document.createElement("span");
+            caret.className = "caret";
+            caret.textContent = "▶";
+            a.appendChild(caret);
+          }
+          li.appendChild(a);
+          if (item.children && depth < 3) {
+            const sub = build(item.children, depth + 1);
+            sub.className = "submenu";
+            li.appendChild(sub);
+            a.addEventListener("click", () => li.classList.toggle("open"));
+          } else {
+            a.addEventListener("click", () => onSelect(item.id));
+          }
+          ul.appendChild(li);
+        });
+        return ul;
+      }
+      menuEl.appendChild(build(items, 1));
+    }
+
+    function renderHome(pageEl) {
+      pageEl.innerHTML = `
+        <div class="empty-page home-page">
+          <div class="empty-icon">⚖</div>
+          <h2 class="home-title">«Վարչական Դատարան» </br> էլեկտրոնային համակարգի </br> <span class="highlight">Վերլուծական Պորտալ</span></h2>
+        </div>`;
+    }
+
+    (function () {
+      const menuEl = document.getElementById("menu");
+      const sidebarEl = document.getElementById("sidebar");
+      const pageEl = document.getElementById("page");
+
+      // Opens the dashboard link in a new tab instead of embedding it.
+      function select(id) {
+        sidebarEl.classList.remove("show");
+        if (DASHBOARDS[id]) {
+          window.open(DASHBOARDS[id], "_blank", "noopener");
+          return;
+        }
+        alert("էջը գտնվում է մշակման փուլում");
+      }
+
+      buildMenu(menuEl, MENU, select);
+      renderHome(pageEl);
+
+      document.getElementById("burger").addEventListener("click",
+        () => sidebarEl.classList.toggle("show"));
+    })();
+  </script>
+</body>
+</html>

@@ -35,6 +35,7 @@ const MENU = [
           { id: "tools-administrative-judges-case-performance", label: "Գործերի բորդության ցուցանիշներ" },
         ]
       },
+      { id: "tools-administrative-decisions", label: "Որոշումներ՝ բանալի բառերով" },
     ]
   },
   {
@@ -59,6 +60,7 @@ const DASHBOARDS = {
   "tools-participants": "https://bi.e-administrativecourt.am/public/dashboard/d6f1b60b-f15f-4885-b045-d6f7dcc08e2a",
   "tools-users": "https://bi.e-administrativecourt.am/public/dashboard/db06e506-3a0c-43a2-bb18-b9915a307207",
   "tools-decisions": "https://bi.e-administrativecourt.am/public/dashboard/d2539ce1-761b-427d-9065-9f74537e9970",
+  "tools-administrative-decisions": "https://bi.e-administrativecourt.am/public/dashboard/a26ef78a-12e2-4046-a4ce-1ab412b26501",
   "tools-administrative-judges-case-distribution": "https://bi.e-administrativecourt.am/public/dashboard/d07ac03d-5438-4800-9f70-dfa95a585fd6",
   "tools-administrative-judges-case-performance": "https://bi.e-administrativecourt.am/public/dashboard/9a06c3d5-1a02-4541-a5dc-4e0e0e104d59",
   "tools-appeal-case-duration": "https://bi.e-administrativecourt.am/public/dashboard/2df75293-6616-4544-9fcd-596bb927a473",
