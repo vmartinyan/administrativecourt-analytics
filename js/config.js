@@ -32,10 +32,10 @@ const MENU = [
       {
         id: "tools-administrative-judges", label: "Դատավորներ", children: [
           { id: "tools-administrative-judges-case-distribution", label: "Գործերի բաշխվածություն" },
-          { id: "tools-administrative-judges-case-performance", label: "Գործերի բորդության ցուցանիշներ" },
+          { id: "tools-administrative-judges-case-performance", label: "Գործերի բարդության ցուցանիշներ" },
         ]
       },
-      { id: "tools-administrative-decisions", label: "Որոշումներ՝ բանալի բառերով" },
+      { id: "tools-administrative-decisions", label: "Վճռեց մասից" },
     ]
   },
   {
