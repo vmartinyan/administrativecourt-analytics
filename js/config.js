@@ -33,6 +33,7 @@ const MENU = [
         id: "tools-administrative-judges", label: "Դատավորներ", children: [
           { id: "tools-administrative-judges-case-distribution", label: "Գործերի բաշխվածություն" },
           { id: "tools-administrative-judges-case-performance", label: "Գործերի բարդության ցուցանիշներ" },
+          { id: "tools-administrative-judges-bussiness", label: "Զբաղվածություն" },
         ]
       },
       { id: "tools-administrative-decisions", label: "Վճռեց մասից" },
@@ -63,6 +64,7 @@ const DASHBOARDS = {
   "tools-administrative-decisions": "https://bi.e-administrativecourt.am/public/dashboard/a26ef78a-12e2-4046-a4ce-1ab412b26501",
   "tools-administrative-judges-case-distribution": "https://bi.e-administrativecourt.am/public/dashboard/d07ac03d-5438-4800-9f70-dfa95a585fd6",
   "tools-administrative-judges-case-performance": "https://bi.e-administrativecourt.am/public/dashboard/9a06c3d5-1a02-4541-a5dc-4e0e0e104d59",
+  "tools-administrative-judges-bussiness": "https://bi.e-administrativecourt.am/public/dashboard/12b09154-a97e-4bfc-b504-50cc6c64646d",
   "tools-appeal-case-duration": "https://bi.e-administrativecourt.am/public/dashboard/2df75293-6616-4544-9fcd-596bb927a473",
   "analytics-overview": "https://bi.e-administrativecourt.am/public/dashboard/2f5b49cb-1fd4-46db-b5d6-99f221ca3dd6",
 };
