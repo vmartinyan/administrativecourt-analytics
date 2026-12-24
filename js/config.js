@@ -42,7 +42,9 @@ const MENU = [
   {
     id: "tools-appeal", label: "Վերաքննիչ", children: [
       {
-        id: "tools-appeal-case-duration", label: "Վարույթների տևողություններ",
+        id: "tools-appeal-case-duration", label: "Վարույթների տևողություններ"
+      },
+      {
         id: "tools-appeal-case-decision-key", label: "Որոշումներ բանալի բառերով"
       },
     ]
