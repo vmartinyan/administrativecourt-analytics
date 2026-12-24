@@ -42,7 +42,8 @@ const MENU = [
   {
     id: "tools-appeal", label: "Վերաքննիչ", children: [
       {
-        id: "tools-appeal-case-duration", label: "Վարույթների տևողություններ"
+        id: "tools-appeal-case-duration", label: "Վարույթների տևողություններ",
+        id: "tools-appeal-case-decision-key", label: "Որոշումներ բանալի բառերով"
       },
     ]
   },
@@ -66,5 +67,6 @@ const DASHBOARDS = {
   "tools-administrative-judges-case-performance": "https://bi.e-administrativecourt.am/public/dashboard/9a06c3d5-1a02-4541-a5dc-4e0e0e104d59",
   "tools-administrative-judges-bussiness": "https://bi.e-administrativecourt.am/public/dashboard/12b09154-a97e-4bfc-b504-50cc6c64646d",
   "tools-appeal-case-duration": "https://bi.e-administrativecourt.am/public/dashboard/2df75293-6616-4544-9fcd-596bb927a473",
+  "tools-appeal-case-decision-key": "https://bi.e-administrativecourt.am/public/dashboard/c8e53914-dca2-43c3-a76c-37f243b04572",
   "analytics-overview": "https://bi.e-administrativecourt.am/public/dashboard/2f5b49cb-1fd4-46db-b5d6-99f221ca3dd6",
 };
